@@ -1,0 +1,12 @@
+**
+!LICENSE
+!cli/
+cli/**
+!cli/package.json
+!cli/shunt.js
+!cli/config.js
+!cli/credentials.js
+!cli/json.js
+!cli/policy.js
+!cli/routes.js
+!cli/proxy.js

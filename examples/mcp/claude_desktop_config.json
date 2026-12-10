@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "shunt-fixture": {
+      "command": "node",
+      "args": ["/absolute/path/to/examples/mcp/bridge.mjs"],
+      "env": {
+        "SHUNT_MCP_URL": "http://127.0.0.1:8787/mcp/fixture",
+        "SHUNT_API_KEY": "fixture-key-replace-for-hosted-use",
+        "SHUNT_TENANT_ID": "demo",
+        "SHUNT_AGENT_ID": "claude-desktop"
+      }
+    }
+  }
+}

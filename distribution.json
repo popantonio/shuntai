@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "project": "ShuntAI",
+  "githubOwner": "popantonio",
+  "license": "MIT",
+  "components": {
+    "source-distribution": {
+      "root": ".",
+      "artifact": "standalone source ZIP",
+      "files": [".gitattributes", ".gitignore", "distribution.json", "build.py", "tests/test_distribution.py"]
+    },
+    "license": { "root": ".", "files": ["LICENSE"] },
+    "documentation": { "root": ".", "files": ["README.md", "llms.txt", "docs/latency.md"] },
+    "http-contract": {
+      "root": "contracts",
+      "files": ["http-v1.json", "fixtures-v1.json"]
+    },
+    "typescript-sdk": {
+      "root": "packages/typescript",
+      "artifact": "npm",
+      "name": "@shuntai/sdk",
+      "files": [
+        "package.json", "package-lock.json", "tsconfig.json", "LICENSE", "README.md",
+        "contract.d.ts", "src/index.ts", "src/decisions.ts", "examples/openai.ts",
+        "test/tsconfig.json", "test/consumer.ts", "test/provider.test.mjs", "test/transport.test.mjs"
+      ]
+    },
+    "python-sdk": {
+      "root": "packages/python",
+      "artifact": "wheel",
+      "name": "shuntai",
+      "files": [
+        "pyproject.toml", "README.md", "LICENSE", "requirements-test.txt",
+        "shuntai/__init__.py", "shuntai/client.py", "shuntai/contract.py", "shuntai/py.typed",
+        "tests/gateway.py", "tests/test_client.py", "tests/test_providers.py"
+      ]
+    },
+    "local-cli": {
+      "root": "cli",
+      "artifact": "minimal local proxy",
+      "files": [
+        "README.md", "package.json", "shunt.js", "config.js", "credentials.js", "json.js", "policy.js", "routes.js", "proxy.js",
+        "rules.example.json", "test/fixture.js", "test/credentials.test.js", "test/policy.test.js", "test/proxy.test.js"
+      ]
+    },
+    "docker": {
+      "root": "docker",
+      "artifact": "Docker image",
+      "files": ["README.md", "Dockerfile", "Dockerfile.dockerignore", "smoke.py", "test/probe.js"]
+    },
+    "examples": {
+      "root": "examples",
+      "files": [
+        "README.md", "anthropic_stream.py", "read_decision.py", "run-provider.mjs",
+        "mcp/README.md", "mcp/claude_desktop_config.json", "mcp/cursor.mcp.json",
+        "mcp/package.json", "mcp/package-lock.json", "mcp/fixture.mjs", "mcp/bridge.mjs", "mcp/smoke.test.mjs"
+      ]
+    }
+  }
+}

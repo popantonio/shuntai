@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "authentication": {
+    "environment": "SHUNT_API_KEY",
+    "header": "X-Shunt-Api-Key",
+    "scopeHeaders": ["X-Shunt-Tenant-Id", "X-Shunt-Agent-Id"]
+  },
+  "routes": [
+    {
+      "provider": "openai",
+      "path": "/openai/v1/chat/completions",
+      "methods": ["POST"],
+      "providerHeaders": ["Authorization"]
+    },
+    {
+      "provider": "anthropic",
+      "path": "/anthropic/v1/messages",
+      "methods": ["POST"],
+      "providerHeaders": ["x-api-key", "anthropic-version"]
+    },
+    {
+      "provider": "gemini",
+      "path": "/gemini/{version}/models/{model}:generateContent",
+      "methods": ["POST"],
+      "providerHeaders": ["x-goog-api-key"]
+    },
+    {
+      "provider": "gemini",
+      "path": "/gemini/{version}/models/{model}:streamGenerateContent",
+      "methods": ["POST"],
+      "providerHeaders": ["x-goog-api-key"]
+    },
+    {
+      "provider": "mcp",
+      "path": "/mcp/{alias}",
+      "methods": ["POST", "GET", "DELETE"],
+      "providerHeaders": ["Mcp-Session-Id", "MCP-Protocol-Version", "Last-Event-ID"]
+    }
+  ],
+  "gemini": {
+    "versions": ["v1", "v1beta"],
+    "alternativeKeyQueryParameter": "key"
+  },
+  "mcp": {
+    "alias": "Use a server alias granted to the calling key.",
+    "authentication": "Supply the credentials required by the MCP server."
+  },
+  "responses": {
+    "forwarded": "Provider bodies and status codes pass through, including event streams and upstream rate limits.",
+    "localErrors": {
+      "mediaType": "application/json",
+      "codePath": "error.code",
+      "messagePath": "error.message",
+      "statusByCode": {
+        "shunt_unauthorized": 401,
+        "shunt_scope_forbidden": 403,
+        "shunt_route_not_found": 404,
+        "shunt_method_not_allowed": 405,
+        "shunt_agent_killed": 451,
+        "shunt_budget_exceeded": 429,
+        "shunt_loop_detected": 429,
+        "shunt_upstream_unavailable": 502,
+        "shunt_auth_unavailable": 503
+      }
+    }
+  }
+}

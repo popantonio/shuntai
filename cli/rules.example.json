@@ -1,0 +1,5 @@
+{
+  "exactLimit": 5,
+  "windowMs": 60000,
+  "budget": { "capMicros": 10000, "requestCostMicros": 1000 }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@shuntai/sdk",
+  "version": "0.1.0",
+  "description": "Server-side ShuntAI transport and typed policy decisions for provider SDKs",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "exports": {
+    ".": {
+      "browser": null,
+      "node": { "types": "./dist/index.d.ts", "default": "./dist/index.js" }
+    }
+  },
+  "files": ["dist/index.js", "dist/index.d.ts", "dist/decisions.js", "dist/decisions.d.ts", "contract.d.ts", "LICENSE"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && tsc -p test/tsconfig.json && node --test test/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "1.17.0",
+    "@types/node": "24.19.4",
+    "openai": "7.69.0",
+    "typescript": "6.0.3"
+  }
+}

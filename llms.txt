@@ -1,0 +1,30 @@
+# ShuntAI
+
+> Shunt checks model requests and MCP tool calls before upstream dispatch. This MIT distribution contains the client SDKs, a local development proxy, its Docker build, HTTP fixtures and runnable examples.
+
+## Start here
+
+- [Quickstart with a streamed response, a provider rate limit and a Shunt budget denial](README.md#quickstart)
+- [Measured dispatch latency, test conditions and hosted results](docs/latency.md)
+- [Cloud workspace controls for keys, budgets, audit and incident response](README.md#cloud-controls)
+
+## SDKs and local proxy
+
+- [@shuntai/sdk for Node.js — provider base URLs, scope headers and typed decisions](packages/typescript/README.md)
+- [shuntai for Python — synchronous and asynchronous clients and wheel installation](packages/python/README.md)
+- [Local CLI — configure an upstream, repetition window and static spend cap](cli/README.md)
+- [Docker — build the proxy image, mount rules and run its smoke test](docker/README.md)
+
+## Runnable examples
+
+- [OpenAI in TypeScript and Anthropic in Python — stream responses and distinguish two HTTP 429s](examples/README.md)
+- [Claude Desktop and Cursor — list and call an MCP tool and reproduce a loop denial](examples/mcp/README.md)
+- [Read a recorded decision offline with Python](examples/read_decision.py)
+
+## Contracts and distribution
+
+- [HTTP v1 — routes, authentication, agent and tenant headers, and decision codes](contracts/http-v1.json)
+- [Fixture exchanges — streaming responses, upstream errors and Shunt denials](contracts/fixtures-v1.json)
+- [Build and verify the standalone source archive](README.md#build-the-public-distribution)
+- [Distribution manifest — public files and package names](distribution.json)
+- [MIT license](LICENSE)

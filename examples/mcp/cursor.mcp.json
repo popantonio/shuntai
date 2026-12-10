@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "shunt-fixture": {
+      "url": "http://127.0.0.1:8787/mcp/fixture",
+      "headers": {
+        "X-Shunt-Api-Key": "${env:SHUNT_API_KEY}",
+        "X-Shunt-Tenant-Id": "demo",
+        "X-Shunt-Agent-Id": "cursor"
+      }
+    }
+  }
+}
